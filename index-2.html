@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhiraj Singh Chauhan — Product Manager</title>
+<meta name="description" content="Abhiraj Singh Chauhan — Associate Product Manager. AI & Data Science background, 3 products shipped, MBA 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     SCENERY LAYERS (fixed, full-bleed)
+═══════════════════════════════════════ -->
+
+<!-- Sky gradient layers -->
+<div class="sky" aria-hidden="true">
+  <div class="sky-layer sky-0 active" id="sky0"></div>
+  <div class="sky-layer sky-1" id="sky1"></div>
+  <div class="sky-layer sky-2" id="sky2"></div>
+  <div class="sky-layer sky-3" id="sky3"></div>
+  <div class="sky-layer sky-4" id="sky4"></div>
+  <div class="sky-layer sky-5" id="sky5"></div>
+  <div class="sky-layer sky-6" id="sky6"></div>
+</div>
+
+<!-- Sun / Moon -->
+<div class="celestial" id="celestial" aria-hidden="true"></div>
+
+<!-- Stars -->
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<!-- SVG landscape silhouettes -->
+<div class="scenery" aria-hidden="true">
+  <!-- 0: Dawn — rolling warm hills -->
+  <svg id="svg0" class="scene-svg active" viewBox="0 0 1440 540" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,340 Q360,240 720,320 T1440,300 V540 H0 Z" fill="#F4A992" opacity="0.45"/>
+    <path d="M0,420 Q400,350 800,400 T1440,380 V540 H0 Z" fill="#E8856B" opacity="0.75"/>
+    <path d="M0,490 Q350,455 720,472 T1440,460 V540 H0 Z" fill="#C9603C"/>
+  </svg>
+  <!-- 1: Morning — green hills, birds -->
+  <svg id="svg1" class="scene-svg" viewBox="0 0 1440 540" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,370 Q300,280 700,350 T1440,320 V540 H0 Z" fill="#B8D4B0" opacity="0.45"/>
+    <path d="M0,440 Q380,370 780,425 T1440,405 V540 H0 Z" fill="#8FC486" opacity="0.7"/>
+    <path d="M0,495 Q360,465 720,482 T1440,470 V540 H0 Z" fill="#5A9A52"/>
+    <g fill="none" stroke="#3A6E34" stroke-width="2.5" opacity="0.5" stroke-linecap="round">
+      <path d="M310,155 Q325,144 340,155"/><path d="M348,143 Q363,132 378,143"/>
+      <path d="M1090,126 Q1105,115 1120,126"/><path d="M1132,116 Q1147,105 1162,116"/>
+    </g>
+  </svg>
+  <!-- 2: Midday — mountains, snow peaks -->
+  <svg id="svg2" class="scene-svg" viewBox="0 0 1440 540" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,380 L200,175 L385,330 L565,115 L785,345 L985,155 L1205,315 L1440,225 V540 H0 Z" fill="#7AAAC6" opacity="0.38"/>
+    <path d="M0,430 L245,265 L445,405 L665,218 L885,408 L1105,272 L1345,395 L1440,345 V540 H0 Z" fill="#4E7D9A" opacity="0.62"/>
+    <path d="M0,495 Q360,465 720,482 T1440,470 V540 H0 Z" fill="#2C5A7C"/>
+    <path d="M547,126 L565,115 L583,126 Z" fill="rgba(255,255,255,0.85)"/>
+    <path d="M968,166 L985,155 L1002,166 Z" fill="rgba(255,255,255,0.8)"/>
+  </svg>
+  <!-- 3: Golden hour — warm amber hills -->
+  <svg id="svg3" class="scene-svg" viewBox="0 0 1440 540" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,360 Q340,265 720,340 T1440,315 V540 H0 Z" fill="#E8A33D" opacity="0.38"/>
+    <path d="M0,435 Q380,365 800,425 T1440,405 V540 H0 Z" fill="#C9603C" opacity="0.68"/>
+    <path d="M0,495 Q360,465 720,480 T1440,468 V540 H0 Z" fill="#9E3E1C"/>
+    <line x1="0" y1="308" x2="1440" y2="302" stroke="rgba(255,180,80,0.12)" stroke-width="22"/>
+  </svg>
+  <!-- 4: Sunset — rose mountains + trees -->
+  <svg id="svg4" class="scene-svg" viewBox="0 0 1440 540" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,345 L238,158 L430,322 L652,98 L882,332 L1102,178 L1302,312 L1440,238 V540 H0 Z" fill="#9B4A6B" opacity="0.42"/>
+    <path d="M0,425 L282,292 L532,402 L802,258 L1062,412 L1302,298 L1440,382 V540 H0 Z" fill="#6B2A4A" opacity="0.68"/>
+    <path d="M0,495 Q360,465 720,480 T1440,468 V540 H0 Z" fill="#3D1530"/>
+    <g fill="#2A0D20">
+      <ellipse cx="128" cy="468" rx="34" ry="62"/><rect x="124" y="518" width="8" height="22"/>
+      <ellipse cx="182" cy="478" rx="26" ry="50"/><rect x="178" y="518" width="8" height="22"/>
+      <ellipse cx="1272" cy="460" rx="38" ry="70"/><rect x="1268" y="518" width="8" height="22"/>
+      <ellipse cx="1332" cy="474" rx="28" ry="54"/><rect x="1328" y="518" width="8" height="22"/>
+    </g>
+  </svg>
+  <!-- 5: Dusk — purple hills, distant lights -->
+  <svg id="svg5" class="scene-svg" viewBox="0 0 1440 540" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,365 Q360,272 720,342 T1440,318 V540 H0 Z" fill="#6A4E9A" opacity="0.42"/>
+    <path d="M0,440 Q380,375 780,425 T1440,405 V540 H0 Z" fill="#4A3070" opacity="0.68"/>
+    <path d="M0,495 Q360,465 720,480 T1440,468 V540 H0 Z" fill="#2A1848"/>
+    <g fill="rgba(255,230,140,0.65)">
+      <circle cx="598" cy="422" r="2"/><circle cx="648" cy="430" r="1.5"/>
+      <circle cx="778" cy="418" r="2"/><circle cx="818" cy="425" r="1.5"/>
+      <circle cx="860" cy="432" r="1.8"/>
+    </g>
+  </svg>
+  <!-- 6: Night — city skyline, warm windows -->
+  <svg id="svg6" class="scene-svg" viewBox="0 0 1440 540" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,408 Q360,338 720,390 T1440,368 V540 H0 Z" fill="#1E1A40" opacity="0.58"/>
+    <path d="M0,475 Q400,448 800,462 T1440,452 V540 H0 Z" fill="#120E2A"/>
+    <g fill="#0D0A22">
+      <rect x="58"  y="342" width="52"  height="198"/>
+      <rect x="128" y="288" width="44"  height="252"/>
+      <rect x="188" y="358" width="62"  height="182"/>
+      <rect x="268" y="308" width="38"  height="232"/>
+      <rect x="1082" y="328" width="48" height="212"/>
+      <rect x="1148" y="278" width="52" height="262"/>
+      <rect x="1218" y="348" width="58" height="192"/>
+      <rect x="1292" y="292" width="44" height="248"/>
+      <rect x="1352" y="358" width="52" height="182"/>
+    </g>
+    <g fill="#F4D58D" opacity="0.92">
+      <rect x="70"  y="362" width="7" height="7"/><rect x="88"  y="388" width="7" height="7"/>
+      <rect x="70"  y="412" width="7" height="7"/><rect x="88"  y="435" width="7" height="7"/>
+      <rect x="140" y="308" width="7" height="7"/><rect x="158" y="338" width="7" height="7"/>
+      <rect x="140" y="368" width="7" height="7"/><rect x="158" y="395" width="7" height="7"/>
+      <rect x="140" y="422" width="7" height="7"/>
+      <rect x="1094" y="352" width="7" height="7"/><rect x="1112" y="378" width="7" height="7"/>
+      <rect x="1094" y="404" width="7" height="7"/>
+      <rect x="1162" y="298" width="7" height="7"/><rect x="1180" y="328" width="7" height="7"/>
+      <rect x="1162" y="358" width="7" height="7"/><rect x="1180" y="388" width="7" height="7"/>
+      <rect x="1162" y="418" width="7" height="7"/>
+      <rect x="1304" y="312" width="7" height="7"/><rect x="1322" y="342" width="7" height="7"/>
+      <rect x="1304" y="372" width="7" height="7"/><rect x="1322" y="402" width="7" height="7"/>
+    </g>
+  </svg>
+</div>
+
+<!-- Train window frame overlay -->
+<div class="window-frame" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <a href="#hero" class="nav-logo">ASC</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#casestudies">Case Studies</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     SECTION 0 — HERO / DAWN
+═══════════════════════════════════════ -->
+<section class="scene" id="hero" data-scene="0">
+  <div class="scene-inner hero-inner">
+    <div class="hero-text">
+      <span class="time-tag">06:14 — Dawn · Departure</span>
+      <h1 class="hero-title">Hi, I'm<br><em>Abhiraj.</em></h1>
+      <p class="hero-tagline">Associate Product Manager —<br>I turn messy problems into shipped products.</p>
+      <p class="hero-sub">MBA-track builder with a B.Tech in AI & Data Science. 3 AI products planned and shipped end-to-end. Currently boarding.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-light">See my work</a>
+        <a href="#contact" class="btn btn-ghost">Let's talk</a>
+      </div>
+      <div class="hero-meta">
+        <span>📍 Jaipur, Rajasthan</span>
+        <span>·</span>
+        <span>Open to relocation</span>
+        <span>·</span>
+        <span>MBA Batch 2026</span>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo-wrap">
+        <img src="assets/profile.jpg" alt="Abhiraj Singh Chauhan">
+      </div>
+      <div class="photo-chip chip-1">📊 Roadmaps</div>
+      <div class="photo-chip chip-2">🚀 3 products shipped</div>
+      <div class="photo-chip chip-3">🎯 CAPM in progress</div>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>scroll to journey</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 1 — ABOUT / MORNING
+═══════════════════════════════════════ -->
+<section class="scene" id="about" data-scene="1">
+  <div class="scene-inner">
+    <div class="section-label">
+      <span class="time-tag">08:40 — Morning · About</span>
+      <h2 class="section-title">From data science labs<br>to delivery boards.</h2>
+    </div>
+
+    <div class="about-layout">
+      <div class="about-story glass-card">
+        <p>I started in <strong>AI & Data Science</strong> (9.02 CGPA, RTU) — but what kept pulling me in was the <em>"how do we actually ship this?"</em> question. Scoping, sequencing, untangling the plan from the chaos.</p>
+        <p>That pull took me through a Business Analyst role at a finance firm, a Python programmer stint shipping data pipelines, and three personal AI products I planned and built end-to-end — from charter to deployment.</p>
+        <p>Now I'm an MBA candidate (2026) chasing the APM track — bringing technical fluency, documentation discipline, and a genuine love for the messy middle of execution.</p>
+      </div>
+
+      <div class="about-stats">
+        <div class="stat-card glass-card">
+          <span class="stat-num">9.02</span>
+          <span class="stat-lbl">CGPA — B.Tech AI & Data Science</span>
+        </div>
+        <div class="stat-card glass-card accent-card">
+          <span class="stat-num">3</span>
+          <span class="stat-lbl">Full-stack AI products shipped</span>
+        </div>
+        <div class="stat-card glass-card">
+          <span class="stat-num">90%+</span>
+          <span class="stat-lbl">Outreach delivery consistency</span>
+        </div>
+      </div>
+
+      <div class="about-skills glass-card">
+        <h3>Toolkit</h3>
+        <div class="skill-row">
+          <span class="skill-label">PM Tools</span>
+          <div class="chips">
+            <span>Jira</span><span>MS Project</span><span>Trello</span><span>Confluence</span><span>Notion</span><span>Excel</span><span>Gantt</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Methods</span>
+          <div class="chips">
+            <span>Agile/Scrum</span><span>Waterfall</span><span>Sprint Planning</span><span>Risk Mgmt</span><span>BRD/FRD</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Technical</span>
+          <div class="chips">
+            <span>Python</span><span>SQL</span><span>ML</span><span>Power BI</span><span>HTML/CSS/JS</span><span>AI Automation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-certs glass-card">
+        <h3>Education & Certs</h3>
+        <ul>
+          <li><strong>B.Tech, AI & Data Science</strong><br>Rajasthan Technical University · 2022–26 · 9.02 CGPA</li>
+          <li><strong>CAPM</strong> — PMI <span class="pill">In progress</span></li>
+          <li><strong>Python Programmer (A+)</strong> — Samyak IT Solutions</li>
+          <li><strong>Machine Learning Certification</strong></li>
+          <li><strong>Prompt Engineering Certification</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 2 — EXPERIENCE / MIDDAY
+═══════════════════════════════════════ -->
+<section class="scene" id="experience" data-scene="2">
+  <div class="scene-inner">
+    <div class="section-label">
+      <span class="time-tag">12:00 — Midday · Experience</span>
+      <h2 class="section-title">Where I've worked<br>& what I led.</h2>
+    </div>
+
+    <div class="exp-list">
+
+      <div class="exp-card glass-card reveal">
+        <div class="exp-head">
+          <div>
+            <h3>Junior Business Analyst</h3>
+            <span class="exp-org">Shree Ganga Finance</span>
+          </div>
+          <span class="exp-date">Feb 2025 – Aug 2025</span>
+        </div>
+        <ul class="exp-points">
+          <li>Gathered & documented business requirements via structured stakeholder interviews — translated into BRDs/FRDs aligned with project goals.</li>
+          <li>Coordinated cross-functional teams, keeping timelines and deliverables transparent across the lifecycle.</li>
+          <li>Analyzed operational workflows, identified bottlenecks, proposed improvements — reducing review cycle time.</li>
+          <li>Maintained project documentation & status reports using Jira, Trello & Confluence.</li>
+        </ul>
+        <div class="exp-tags"><span>Jira</span><span>Trello</span><span>Confluence</span><span>Agile</span><span>BRD/FRD</span></div>
+      </div>
+
+      <div class="exp-card glass-card reveal">
+        <div class="exp-head">
+          <div>
+            <h3>Python Programmer</h3>
+            <span class="exp-org">Samyak IT Solutions</span>
+          </div>
+          <span class="exp-date">Sep 2024 – Feb 2025</span>
+        </div>
+        <ul class="exp-points">
+          <li>Scoped & executed data engineering tasks using ETL pipelines and EDA within sprint timelines.</li>
+          <li>Collaborated with senior developers on problem identification and solution design — iterative testing & code review.</li>
+          <li>Completed 45-day intensive training program, earning an A+ grade for execution excellence.</li>
+        </ul>
+        <div class="exp-tags"><span>Python</span><span>SQL</span><span>ETL</span><span>Data Analysis</span></div>
+      </div>
+
+      <div class="exp-card glass-card reveal">
+        <div class="exp-head">
+          <div>
+            <h3>PM Practice — IT Website Launch</h3>
+            <span class="exp-org">Independent / Coursework</span>
+          </div>
+          <span class="exp-date">12-week fixed scope</span>
+        </div>
+        <ul class="exp-points">
+          <li>End-to-end planning: Project Charter, WBS, Scope Statement, stakeholder comms plan, budget tracking.</li>
+          <li>Identified 12 project risks & developed mitigation strategies — delivered on time, within scope.</li>
+        </ul>
+        <div class="exp-tags"><span>Charter</span><span>WBS</span><span>Risk Register</span><span>MS Project</span></div>
+      </div>
+
+      <div class="exp-card glass-card reveal">
+        <div class="exp-head">
+          <div>
+            <h3>PM Practice — SaaS Analytics Roadmap</h3>
+            <span class="exp-org">Independent / Coursework</span>
+          </div>
+          <span class="exp-date">Agile · Jira · Notion</span>
+        </div>
+        <ul class="exp-points">
+          <li>Developed a product roadmap with sprint-based feature milestones; managed backlog prioritization & functional docs.</li>
+        </ul>
+        <div class="exp-tags"><span>Roadmapping</span><span>Backlog</span><span>Jira</span><span>Notion</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 3 — PROJECTS / GOLDEN HOUR
+═══════════════════════════════════════ -->
+<section class="scene" id="projects" data-scene="3">
+  <div class="scene-inner">
+    <div class="section-label">
+      <span class="time-tag">17:20 — Golden Hour · Projects</span>
+      <h2 class="section-title">Three products,<br>planned & shipped end-to-end.</h2>
+    </div>
+
+    <div class="project-stack">
+
+      <div class="project-card glass-card reveal">
+        <div class="project-meta">
+          <span class="project-tag">AI · Automation</span>
+          <span class="project-route">JAI → LEAD</span>
+        </div>
+        <h3>OutreachOS</h3>
+        <p>Automated lead outreach platform — autonomously sources leads via web scraping and delivers hyper-personalized messages across Email, LinkedIn & WhatsApp.</p>
+        <div class="project-numbers">
+          <div><span class="big-num">90%+</span><span>delivery consistency</span></div>
+          <div><span class="big-num">3</span><span>channels integrated</span></div>
+        </div>
+        <ul class="project-points">
+          <li>Defined scope, feature roadmap & sprint milestones</li>
+          <li>Coordinated scraping, NLP personalization & delivery modules</li>
+          <li>Designed risk mitigation for API rate limits & deliverability</li>
+        </ul>
+        <div class="project-footer">
+          <div class="exp-tags"><span>Python</span><span>AI/NLP</span><span>LinkedIn API</span><span>WhatsApp API</span></div>
+          <!-- Replace # with your project URL -->
+          <a href="#" class="text-link">View project →</a>
+        </div>
+      </div>
+
+      <div class="project-card glass-card reveal">
+        <div class="project-meta">
+          <span class="project-tag">AI · Service Ops</span>
+          <span class="project-route">REQ → DONE</span>
+        </div>
+        <h3>LaundryFlow AI</h3>
+        <p>Service management & automation platform with AI-powered scheduling, order tracking, and automated customer communication.</p>
+        <ul class="project-points">
+          <li>Led planning & execution end-to-end; created WBS & tracked deliverables</li>
+          <li>Designed fallback strategies for scheduling conflicts & notification failures</li>
+          <li>Achieved zero data-loss order management</li>
+        </ul>
+        <div class="project-footer">
+          <div class="exp-tags"><span>Python</span><span>AI Scheduling</span><span>Workflow Automation</span></div>
+          <a href="#" class="text-link">View project →</a>
+        </div>
+      </div>
+
+      <div class="project-card glass-card reveal">
+        <div class="project-meta">
+          <span class="project-tag">Computer Vision</span>
+          <span class="project-route">CAM → TRACK</span>
+        </div>
+        <h3>Person Tracker</h3>
+        <p>Full-stack multi-object tracking system — Python ML backend, Node.js API, React frontend, PostgreSQL.</p>
+        <ul class="project-points">
+          <li>Defined project charter & allocated resources for full delivery</li>
+          <li>Coordinated cross-tech integration via sprint tasks & API contracts</li>
+          <li>Tracked accuracy benchmarks as deliverables; resolved issues in sprint reviews</li>
+        </ul>
+        <div class="project-footer">
+          <div class="exp-tags"><span>YOLOv8</span><span>DeepSORT</span><span>React</span><span>PostgreSQL</span></div>
+          <a href="#" class="text-link">View project →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 4 — CASE STUDIES / SUNSET
+═══════════════════════════════════════ -->
+<section class="scene" id="casestudies" data-scene="4">
+  <div class="scene-inner">
+    <div class="section-label">
+      <span class="time-tag">18:45 — Sunset · Case Studies</span>
+      <h2 class="section-title">How I'd approach<br>products I didn't build.</h2>
+    </div>
+
+    <div class="case-stack">
+
+      <div class="case-card glass-card reveal">
+        <div class="project-meta">
+          <span class="project-tag">Mobility · Marketplace</span>
+          <span class="project-route">RIDER ⇄ DRIVER</span>
+        </div>
+        <h3>Uber — Mobility Platform</h3>
+        <p>A teardown of Uber's dynamic pricing logic, driver-partner lifecycle, and retention levers across its two-sided marketplace.</p>
+        <div class="case-focuses">
+          <div class="focus-item"><span>Dynamic pricing logic</span></div>
+          <div class="focus-item"><span>Driver-partner lifecycle</span></div>
+          <div class="focus-item"><span>Retention opportunities</span></div>
+        </div>
+        <!-- Replace # with your case study doc URL -->
+        <a href="#" class="text-link">Read full breakdown →</a>
+      </div>
+
+      <div class="case-card glass-card reveal">
+        <div class="project-meta">
+          <span class="project-tag">Fintech · Payments</span>
+          <span class="project-route">PAY ⇄ CROSS-SELL</span>
+        </div>
+        <h3>PhonePe — Payments Ecosystem</h3>
+        <p>Analysis of the UPI payments funnel, cross-sell efficiency into insurance & financial services, and where adoption could improve.</p>
+        <div class="case-focuses">
+          <div class="focus-item"><span>UPI payments funnel</span></div>
+          <div class="focus-item"><span>Cross-sell into insurance & FS</span></div>
+          <div class="focus-item"><span>Adoption improvements</span></div>
+        </div>
+        <a href="#" class="text-link">Read full breakdown →</a>
+      </div>
+
+      <div class="case-challenge glass-card reveal">
+        <h3>Got a product you'd like torn down?</h3>
+        <p>Send me a product and I'll send back my framework breakdown within 48 hours.</p>
+        <a href="#contact" class="btn btn-light" style="margin-top:1.2rem;display:inline-flex;">Challenge me →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 5 — GALLERY / DUSK
+═══════════════════════════════════════ -->
+<section class="scene" id="gallery" data-scene="5">
+  <div class="scene-inner">
+    <div class="section-label">
+      <span class="time-tag">20:10 — Dusk · Gallery</span>
+      <h2 class="section-title">Behind the work —<br>photos, demos & clips.</h2>
+    </div>
+
+    <div class="gallery-scroll">
+      <div class="gallery-item">
+        <img src="assets/profile.jpg" alt="Abhiraj Singh Chauhan">
+        <span class="gallery-cap">Portrait</span>
+      </div>
+      <!-- Add your own images below — drop files into assets/ and update src -->
+      <div class="gallery-item gallery-placeholder">
+        <div class="placeholder-icon">+</div>
+        <span class="gallery-cap">Add a project screenshot</span>
+      </div>
+      <div class="gallery-item gallery-placeholder">
+        <div class="placeholder-icon">▶</div>
+        <span class="gallery-cap">Add a demo video</span>
+      </div>
+      <div class="gallery-item gallery-placeholder">
+        <div class="placeholder-icon">+</div>
+        <span class="gallery-cap">Add a certificate / event</span>
+      </div>
+      <div class="gallery-item gallery-placeholder">
+        <div class="placeholder-icon">+</div>
+        <span class="gallery-cap">Add another snapshot</span>
+      </div>
+    </div>
+    <p class="gallery-hint">← drag or scroll to explore →</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 6 — CONTACT / ARRIVAL
+═══════════════════════════════════════ -->
+<section class="scene" id="contact" data-scene="6">
+  <div class="scene-inner contact-inner">
+    <span class="time-tag">22:30 — Night · Arrival</span>
+    <h2 class="section-title big">Let's build something<br>worth shipping.</h2>
+    <p class="contact-sub">Available immediately for full-time roles. MBA Batch 2026. Open to relocation. If you're hiring for product or project roles — I'd love to talk.</p>
+
+    <div class="contact-links">
+      <a href="mailto:abhirajsinghchauhan337@gmail.com" class="contact-card glass-card">
+        <span class="contact-icon">✉</span>
+        <span class="contact-label">Email</span>
+        <span class="contact-val">abhirajsinghchauhan337@gmail.com</span>
+      </a>
+      <a href="tel:+918279227178" class="contact-card glass-card">
+        <span class="contact-icon">☏</span>
+        <span class="contact-label">Phone</span>
+        <span class="contact-val">+91 82792 27178</span>
+      </a>
+      <a href="https://www.linkedin.com/in/chauhanabhiraj" target="_blank" rel="noopener" class="contact-card glass-card">
+        <span class="contact-icon">in</span>
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-val">/in/chauhanabhiraj</span>
+      </a>
+      <a href="https://github.com/ABHIRAJSINGHCH" target="_blank" rel="noopener" class="contact-card glass-card">
+        <span class="contact-icon">⌥</span>
+        <span class="contact-label">GitHub</span>
+        <span class="contact-val">@ABHIRAJSINGHCH</span>
+      </a>
+    </div>
+
+    <p class="contact-location">📍 Jaipur, Rajasthan, India · Available immediately · Open to relocation</p>
+  </div>
+
+  <footer class="footer">
+    <p>Designed & built by Abhiraj Singh Chauhan · <span id="yr"></span></p>
+  </footer>
+</section>
+
+<!-- Scroll progress bar -->
+<div class="progress-wrap" aria-hidden="true">
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-label">scroll to journey</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
